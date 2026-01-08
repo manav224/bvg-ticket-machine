@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>BVG Ticket Kiosk - Review & Payment</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="ticket-machine">
+        <!-- Header section -->
+        <header class="header">
+            <div class="logo"><img src="Images/bvg-logo.png" alt="BVG Logo"></div>
+            <div class="header-text">
+                <h1 data-i18n="reviewTitle">Bestellung überprüfen</h1>
+                <p data-i18n="reviewSubtitle">Überprüfen und bestätigen Sie Ihre Bestellung</p>
+            </div>
+            <div class="languages">
+                <button class="active" data-lang="DE">DE</button>
+                <button data-lang="EN">EN</button>
+                <button data-lang="FR">FR</button>
+                <button data-lang="ES">ES</button>
+            </div>
+        </header>
+
+        <!-- Main content section -->
+        <main>
+            <section class="progress-section">
+                <p data-i18n="step-indicator">Step 3 of 4</p>
+            </section>
+
+            <!-- Order summary card -->
+            <section class="order-summary-card">
+                <h2 data-i18n="orderSummary">Bestellübersicht</h2>
+                <div class="summary-item">
+                    <span data-i18n="selectedZone">Ausgewählte Zone:</span>
+                    <span id="summary-zone">Keine Zone ausgewählt</span>
+                </div>
+                <div class="summary-item">
+                    <span data-i18n="selectedTicket">Ausgewählter Fahrschein:</span>
+                    <span id="summary-ticket">Kein Fahrschein ausgewählt</span>
+                </div>
+                <div class="summary-item">
+                    <span data-i18n="pricePerUnit">Preis pro Stück:</span>
+                    <span id="summary-unit-price">€0.00</span>
+                </div>
+            </section>
+
+            <!-- Quantity selector -->
+            <section class="quantity-section">
+                <h3 data-i18n="quantity">Anzahl</h3>
+                <div class="quantity-controls">
+                    <button id="decrease-qty" class="qty-btn">-</button>
+                    <span id="quantity-display">1</span>
+                    <button id="increase-qty" class="qty-btn">+</button>
+                </div>
+            </section>
+
+            <!-- Total price display -->
+            <div id="final-total-price" class="final-total-price">
+                <span data-i18n="totalAmount">Gesamtpreis:</span>
+                <span id="total-amount">€0.00</span>
+            </div>
+        </main>
+
+        <!-- Bottom action area -->
+        <div class="action-bar">
+            <button id="back-to-details" class="nav-btn back-btn" data-i18n="back">Zurück</button>
+            <button id="proceed-payment" class="nav-btn continue-btn" disabled data-i18n="proceedPayment">Zur Zahlung</button>
+        </div>
+
+        <!-- Footer section -->
+        <footer class="footer">
+            <div class="footer-content">
+                <p id="footer-copyright" data-i18n="footer-copyright">© 2026 BVG. Alle Rechte vorbehalten.</p>
+                <p id="footer-contact" data-i18n="footer-contact">Kundenservice: 030 19449 | www.bvg.de</p>
+                <div class="footer-links">
+                    <button id="footer-agb" data-i18n="footer-agb">AGB</button>
+                    <button id="footer-privacy" data-i18n="footer-privacy">Datenschutz</button>
+                    <button id="footer-help" data-i18n="footer-help">Hilfe</button>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+    <script src="review-payment.js"></script>
+</body>
+</html>

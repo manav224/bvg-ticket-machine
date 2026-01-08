@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>BVG Ticket Kiosk</title>
+
+    <!-- Link to CSS file -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""/>
+
+    <!-- Leaflet JS -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+</head>
+<body>
+
+    <!-- Main kiosk container -->
+    <div class="ticket-machine">
+
+        <!-- Header section -->
+        <header class="header">
+            <div class="logo"><img src="Images/bvg-logo.png" alt="BVG Logo"></div>
+
+            <div class="header-text">
+                <h1 id="title-text">Fahrschein kaufen</h1>
+                <p id="subtitle-text">Wählen Sie Ihren Tarifbereich</p>
+            </div>
+
+            <div class="languages">
+                <button class="active" data-lang="DE">DE</button>
+                <button data-lang="EN">EN</button>
+                <button data-lang="FR">FR</button>
+                <button data-lang="ES">ES</button>
+            </div>
+        </header>
+
+        <!-- Transport Options Bar -->
+        <section class="transport-options">
+            <p id="transport-validity">Gültig für alle Verkehrsmittel im VBB-Gebiet</p>
+            <div class="transport-buttons">
+                <div class="transport-item">
+                    <span class="icon">🚇</span>
+                    <span class="text" id="transport-u-bahn">U-Bahn</span>
+                </div>
+                <div class="transport-item">
+                    <span class="icon">🚆</span>
+                    <span class="text" id="transport-s-bahn">S-Bahn</span>
+                </div>
+                <div class="transport-item">
+                    <span class="icon">🚌</span>
+                    <span class="text" id="transport-bus">Bus</span>
+                </div>
+                <div class="transport-item">
+                    <span class="icon">🚊</span>
+                    <span class="text" id="transport-tram">Tram</span>
+                </div>
+                <div class="transport-item">
+                    <span class="icon">⛴️</span>
+                    <span class="text" id="transport-fahre">Ferry</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Process Explanation Section -->
+        <section class="process-section">
+            <div class="process-steps">
+                <div class="step">
+                    <span class="step-number">1</span>
+                    <span class="step-text" id="process-step-1">Select fare zone</span>
+                </div>
+                <div class="step">
+                    <span class="step-number">2</span>
+                    <span class="step-text" id="process-step-2">Choose ticket type</span>
+                </div>
+                <div class="step">
+                    <span class="step-number">3</span>
+                    <span class="step-text" id="process-step-3">Pay & receive ticket</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- New Fare Info Banner -->
+        <section class="fare-info-banner">
+            <h3 id="fare-info-title">Valid across Berlin & Brandenburg (VBB Network)</h3>
+            <p id="fare-info-desc">All tickets work on U-Bahn, S-Bahn, Bus, Tram and Ferry services</p>
+        </section>
+
+        <!-- Main tariff selection section -->
+        <main class="tariff-section">
+            <div class="fare-zone-grid">
+                <!-- Tariff A -->
+                <div class="tariff-card" data-zone="A">
+                    <div class="price-badge">3,00 €</div>
+                    <h2 id="tariff-title-a">Tarifbereich A</h2>
+                    <p id="tariff-desc-a">Berlin Innenstadt</p>
+                    <img src="Images/AB.png" alt="Tariff Zone AB" class="tariff-image">
+                    <p id="tariff-caption-a" class="tariff-caption">Zone A: Berlin City Center</p>
+                    <button id="tariff-btn-a">Karte anzeigen</button>
+                </div>
+
+                <!-- Tariff B -->
+                <div class="tariff-card" data-zone="B">
+                    <div class="price-badge">3,50 €</div>
+                    <h2 id="tariff-title-b">Tarifbereich B</h2>
+                    <p id="tariff-desc-b">Berlin Außenbereiche</p>
+                    <img src="Images/BC.png" alt="Tariff Zone BC" class="tariff-image">
+                    <p id="tariff-caption-b" class="tariff-caption">Zone B: Berlin Outer Areas</p>
+                    <button id="tariff-btn-b">Karte anzeigen</button>
+                </div>
+
+                <!-- Tariff C -->
+                <div class="tariff-card" data-zone="C">
+                    <div class="price-badge">4,00 €</div>
+                    <h2 id="tariff-title-c">Tarifbereich C</h2>
+                    <p id="tariff-desc-c">Brandenburg</p>
+                    <img src="Images/ABC.png" alt="Tariff Zone ABC" class="tariff-image">
+                    <p id="tariff-caption-c" class="tariff-caption">Zone C: Brandenburg Region</p>
+                    <button id="tariff-btn-c">Karte anzeigen</button>
+                </div>
+            </div>
+        </main>
+
+        <!-- Continue button -->
+        <div class="continue-section">
+            <button id="continueBtn">Tarifzone auswählen</button>
+        </div>
+
+        <!-- Ticket type selection section -->
+        <section id="ticketTypeSection" class="hidden">
+            <h2>Wählen Sie Ihren Fahrschein Typ</h2>
+            <div class="ticket-type-section">
+                <!-- Single Ticket -->
+                <div class="ticket-type-card">
+                    <h3>Einzelfahrschein</h3>
+                    <p>Einzelne Fahrt</p>
+                </div>
+
+                <!-- Day Ticket -->
+                <div class="ticket-type-card">
+                    <h3>Tageskarte</h3>
+                    <p>Ganztägig gültig</p>
+                </div>
+
+                <!-- 7-Day Ticket -->
+                <div class="ticket-type-card">
+                    <h3>7-Tage-Karte</h3>
+                    <p>7 Tage gültig</p>
+                </div>
+
+                <!-- Monthly Pass -->
+                <div class="ticket-type-card">
+                    <h3>Monatskarte</h3>
+                    <p>Monatlich gültig</p>
+                </div>
+
+                <!-- Bicycle Transport -->
+                <div class="ticket-type-card">
+                    <h3>Fahrradmitnahme</h3>
+                    <p>Fahrrad transportieren</p>
+                </div>
+            </div>
+        </section>
+
+
+
+        <!-- Footer section -->
+        <footer class="footer">
+            <div class="footer-content">
+                <p id="footer-copyright">© 2026 BVG. Alle Rechte vorbehalten.</p>
+                <p id="footer-contact">Kundenservice: 030 19449 | www.bvg.de</p>
+                <div class="footer-links">
+                    <button id="footer-agb">AGB</button>
+                    <button id="footer-privacy">Datenschutz</button>
+                    <button id="footer-help">Hilfe</button>
+                </div>
+            </div>
+        </footer>
+
+        <!-- Transport type selection section -->
+        <section id="transportSection" class="hidden">
+            <h2>Wählen Sie Ihren Verkehrsmitteltyp</h2>
+            <div class="transport-section">
+                <!-- S-Bahn -->
+                <div class="transport-card">
+                    <h3>S-Bahn</h3>
+                    <p>Stadtbahn</p>
+                </div>
+
+                <!-- U-Bahn -->
+                <div class="transport-card">
+                    <h3>U-Bahn</h3>
+                    <p>Untergrundbahn</p>
+                </div>
+
+                <!-- Tram -->
+                <div class="transport-card">
+                    <h3>Tram</h3>
+                    <p>Straßenbahn</p>
+                </div>
+
+                <!-- Bus -->
+                <div class="transport-card">
+                    <h3>Bus</h3>
+                    <p>Omnibus</p>
+                </div>
+
+                <!-- Ferry -->
+                <div class="transport-card">
+                    <h3>Fähre</h3>
+                    <p>Fähre</p>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- Map Modal -->
+    <div id="mapModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2 id="mapTitle">Tarifbereich Karte</h2>
+            <div class="map-container">
+                <div class="image-container">
+                    <img src="Images/bvg-map.png" alt="BVG Tariff Zones Map" class="tariff-map-image" id="zoomableImage">
+                    <div class="zone-label zone-a">Zone A</div>
+                    <div class="zone-label zone-b">Zone B</div>
+                    <div class="zone-label zone-c">Zone C</div>
+                </div>
+                <div id="map" style="height: 400px; display: none;"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Simple Modal Popup -->
+    <div class="map-modal">
+        <div class="modal-overlay"></div>
+        <div class="modal-content">
+            <span class="close-btn">&times;</span>
+            <img src="Images/bvg-map.png" alt="BVG Map" class="modal-map-image">
+        </div>
+    </div>
+
+    <!-- Link to JavaScript file -->
+    <script src="index.js"></script>
+</body>
+</html>

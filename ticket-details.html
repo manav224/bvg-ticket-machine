@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <title>BVG Ticket Kiosk - Ticket Details</title>
+
+    <!-- Link to CSS file -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""/>
+
+    <!-- Leaflet JS -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+</head>
+<body>
+
+    <!-- Main kiosk container -->
+    <div class="ticket-machine">
+
+        <!-- Header section -->
+        <header class="header">
+            <div class="logo"><img src="Images/bvg-logo.png" alt="BVG Logo"></div>
+
+            <div class="header-text">
+                <h1 data-i18n="headerTitle">Fahrschein kaufen</h1>
+                <p data-i18n="headerSubtitle">Wählen Sie Ihren Tarifbereich</p>
+            </div>
+
+            <div class="languages">
+                <button class="active" data-lang="DE">DE</button>
+                <button data-lang="EN">EN</button>
+                <button data-lang="FR">FR</button>
+                <button data-lang="ES">ES</button>
+            </div>
+        </header>
+
+        <!-- Main content section -->
+        <main>
+            <section class="progress-section">
+                <p data-i18n="step-indicator">Step 2 of 4</p>
+            </section>
+
+            <section class="summary-section">
+                <h3 data-i18n="selected-fare-zone">Selected Fare Zone</h3>
+                <p id="selected-zone-display" data-i18n="no-zone-selected">No zone selected</p>
+            </section>
+
+            <section class="ticket-details-section">
+                <h2 data-i18n="choose-ticket-type">Choose Ticket Type</h2>
+                <p data-i18n="select-duration">Select the duration your ticket should be valid for</p>
+
+                <!-- Ticket type options will go here -->
+                <article class="ticket-options">
+                    <div class="ticket-option-card" data-ticket="single" data-ticket-name="singleRide" data-ticket-price="3.00">
+                        <input type="radio" name="ticket-type" value="single" id="single-ride">
+                        <label for="single-ride">
+                            <div class="ticket-info">
+                                <h4 data-i18n="singleRide">Single Ride</h4>
+                                <p data-i18n="singleDesc">Valid for one journey</p>
+                            </div>
+                            <div class="ticket-price">€3.00</div>
+                        </label>
+                    </div>
+                    <div class="ticket-option-card" data-ticket="day" data-ticket-name="dayPass" data-ticket-price="8.00">
+                        <input type="radio" name="ticket-type" value="day" id="day-pass">
+                        <label for="day-pass">
+                            <div class="ticket-info">
+                                <h4 data-i18n="dayPass">Day Pass</h4>
+                                <p data-i18n="dayDesc">Valid for 24 hours</p>
+                            </div>
+                            <div class="ticket-price">€8.00</div>
+                        </label>
+                    </div>
+                    <div class="ticket-option-card" data-ticket="week" data-ticket-name="sevenDayPass" data-ticket-price="30.00">
+                        <input type="radio" name="ticket-type" value="week" id="week-pass">
+                        <label for="week-pass">
+                            <div class="ticket-info">
+                                <h4 data-i18n="sevenDayPass">7-Day Pass</h4>
+                                <p data-i18n="weekDesc">Valid for 7 days</p>
+                            </div>
+                            <div class="ticket-price">€30.00</div>
+                        </label>
+                    </div>
+                    <div class="ticket-option-card" data-ticket="month" data-ticket-name="monthlyPass" data-ticket-price="80.00">
+                        <input type="radio" name="ticket-type" value="month" id="month-pass">
+                        <label for="month-pass">
+                            <div class="ticket-info">
+                                <h4 data-i18n="monthlyPass">Monthly Pass</h4>
+                                <p data-i18n="monthDesc">Valid for 30 days</p>
+                            </div>
+                            <div class="ticket-price">€80.00</div>
+                        </label>
+                    </div>
+                    <div class="ticket-option-card" data-ticket="shortTrip" data-ticket-name="shortTripTicket" data-ticket-price="2.00">
+                        <input type="radio" name="ticket-type" value="shortTrip" id="short-trip">
+                        <label for="short-trip">
+                            <div class="ticket-info">
+                                <h4 data-i18n="shortTripTicket">Short Trip Ticket</h4>
+                                <p data-i18n="shortTripDesc">Valid for short journeys (e.g. up to 3 stops)</p>
+                            </div>
+                            <div class="ticket-price">€2.00</div>
+                        </label>
+                    </div>
+                    <div class="ticket-option-card" data-ticket="reduced" data-ticket-name="reducedFareTicket" data-ticket-price="2.50">
+                        <input type="radio" name="ticket-type" value="reduced" id="reduced-fare">
+                        <label for="reduced-fare">
+                            <div class="ticket-info">
+                                <h4 data-i18n="reducedFareTicket">Reduced Fare Ticket</h4>
+                                <p data-i18n="reducedFareDesc">Discounted option (students / children)</p>
+                            </div>
+                            <div class="ticket-price">€2.50</div>
+                        </label>
+                    </div>
+                    <div class="ticket-option-card" data-ticket="groupDay" data-ticket-name="groupDayPass" data-ticket-price="20.00">
+                        <input type="radio" name="ticket-type" value="groupDay" id="group-day">
+                        <label for="group-day">
+                            <div class="ticket-info">
+                                <h4 data-i18n="groupDayPass">Group Day Pass</h4>
+                                <p data-i18n="groupDayDesc">Valid for up to 5 people travelling together</p>
+                            </div>
+                            <div class="ticket-price">€20.00</div>
+                        </label>
+                    </div>
+                </article>
+                <div id="ticket-description" class="ticket-description">
+                    <!-- Dynamic description will appear here -->
+                </div>
+
+                <!-- Add-on section -->
+                <section class="addon-section">
+                    <h3 data-i18n="optional-add-ons">Optional Add-ons</h3>
+                    <div class="addon-item">
+                        <input type="checkbox" id="bicycle-addon" name="bicycle-addon">
+                        <label for="bicycle-addon">
+                            <span class="addon-name" data-i18n="bicycle-transport">Bicycle Transport</span>
+                            <span class="addon-price">+€2.00</span>
+                        </label>
+                    </div>
+                </section>
+
+                <!-- Total price display -->
+                <div id="total-price" class="total-price" data-i18n="total">
+                    Total: €0.00
+                </div>
+
+                <!-- Navigation buttons -->
+                <div class="navigation-buttons">
+                    <button id="back-btn" class="nav-btn back-btn" data-i18n="back">Back</button>
+                    <button id="continue-btn" class="nav-btn continue-btn" disabled data-i18n="proceed">Proceed to Payment</button>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer section -->
+        <footer class="footer">
+            <div class="footer-content">
+                <p id="footer-copyright" data-i18n="footer-copyright">© 2026 BVG. Alle Rechte vorbehalten.</p>
+                <p id="footer-contact" data-i18n="footer-contact">Kundenservice: 030 19449 | www.bvg.de</p>
+                <div class="footer-links">
+                    <button id="footer-agb" data-i18n="footer-agb">AGB</button>
+                    <button id="footer-privacy" data-i18n="footer-privacy">Datenschutz</button>
+                    <button id="footer-help" data-i18n="footer-help">Hilfe</button>
+                </div>
+            </div>
+        </footer>
+
+    </div>
+
+    <!-- Link to JavaScript file -->
+    <script src="script.js?v=1"></script>
+</body>
+</html>

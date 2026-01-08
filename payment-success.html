@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>BVG Ticket Kiosk - Payment Success</title>
+
+    <!-- Link to CSS file -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Main kiosk container -->
+    <div class="ticket-machine">
+
+        <!-- Header section -->
+        <header class="header">
+            <div class="logo"><img src="Images/bvg-logo.png" alt="BVG Logo"></div>
+
+            <div class="header-text">
+                <h1 data-i18n="headerTitle">Payment Successful</h1>
+            </div>
+
+            <div class="languages">
+                <button class="active" data-lang="DE">DE</button>
+                <button data-lang="EN">EN</button>
+                <button data-lang="FR">FR</button>
+                <button data-lang="ES">ES</button>
+            </div>
+        </header>
+
+        <!-- Main content area (fixed height, no scrolling) -->
+        <main class="payment-success-main">
+            <!-- Success Banner -->
+            <section class="success-banner">
+                <div class="success-card">
+                    <div class="success-icon">✓</div>
+                    <h2 data-i18n="successTitle">Payment Successful</h2>
+                    <p data-i18n="successSubtitle">Your payment has been processed successfully</p>
+                    <div class="order-number">
+                        <span id="order-number">#BVG-2026-XXXXX</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Your Order Section -->
+            <section class="your-order-section">
+                <h2 data-i18n="orderHeading">Your Order</h2>
+                <div class="order-card">
+                    <div class="order-item">
+                        <span data-i18n="zoneLabel">Zone:</span>
+                        <span id="success-zone">Zone A</span>
+                    </div>
+                    <div class="order-item">
+                        <span data-i18n="ticketLabel">Ticket:</span>
+                        <span id="success-ticket-type">Single Ride</span>
+                    </div>
+                    <div class="order-item">
+                        <span data-i18n="quantityLabel">Quantity:</span>
+                        <span id="success-quantity">1</span>
+                    </div>
+                    <div class="order-item">
+                        <span data-i18n="validLabel">Valid Until:</span>
+                        <span id="valid-until">2026-01-01 12:00</span>
+                    </div>
+                    <div class="order-item total">
+                        <span data-i18n="totalLabel">Total Paid:</span>
+                        <span id="success-total">€3.00</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Print Status -->
+            <section class="print-status-section">
+                <div class="print-status-box">
+                    <p data-i18n="printMessage">Your physical ticket is being printed. Please wait...</p>
+                </div>
+            </section>
+
+            <!-- Primary Action -->
+            <section class="primary-action-section">
+                <button id="new-order-btn" data-i18n="newOrderBtn">New Order</button>
+            </section>
+        </main>
+
+        <!-- Footer section (always visible) -->
+        <footer class="footer">
+            <div class="footer-content">
+                <p data-i18n="footerCopyright">© 2026 BVG. All rights reserved.</p>
+                <p data-i18n="footerContact">Customer Service: 030 19449 | www.bvg.de</p>
+                <div class="footer-links">
+                    <button data-i18n="footerAGB">Terms</button>
+                    <button data-i18n="footerPrivacy">Privacy</button>
+                    <button data-i18n="footerHelp">Help</button>
+                </div>
+            </div>
+        </footer>
+
+    </div>
+
+    <!-- Link to JavaScript file -->
+    <script src="payment-success.js"></script>
+</body>
+</html>

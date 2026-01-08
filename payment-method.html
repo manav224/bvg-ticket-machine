@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>BVG Ticket Kiosk - Payment Method</title>
+
+    <!-- Link to CSS file -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Main kiosk container -->
+    <div class="ticket-machine">
+
+        <!-- Header section -->
+        <header class="header">
+            <div class="logo"><img src="Images/bvg-logo.png" alt="BVG Logo"></div>
+
+            <div class="header-text">
+                <h1 data-i18n="paymentTitle">Select Payment Method</h1>
+                <p data-i18n="paymentSubtitle">Choose how you would like to pay for your ticket</p>
+            </div>
+
+            <div class="languages">
+                <button class="active" data-lang="DE">DE</button>
+                <button data-lang="EN">EN</button>
+                <button data-lang="FR">FR</button>
+                <button data-lang="ES">ES</button>
+            </div>
+        </header>
+
+        <!-- Main content section -->
+        <main>
+            <section class="progress-section">
+                <p data-i18n="step-indicator">Step 4 of 4</p>
+            </section>
+
+            <!-- Ordered ticket section heading -->
+            <h2 data-i18n="yourOrder">Your Order</h2>
+
+            <!-- Ordered ticket summary strip -->
+            <section class="ordered-ticket-strip">
+                <div class="ticket-info">
+                    <span class="ticket-type" id="strip-ticket-type">Single Ride</span>
+                    <span class="separator">•</span>
+                    <span class="ticket-zone" id="strip-zone">Zone A</span>
+                    <span class="separator">•</span>
+                    <span class="ticket-quantity" id="strip-quantity">Qty: 1</span>
+                </div>
+                <div class="ticket-total" id="strip-total">€3.00</div>
+            </section>
+
+            <!-- Payment method selection -->
+            <section class="payment-methods-section">
+                <h2 data-i18n="choosePayment">Choose Payment Method</h2>
+
+                <div class="payment-methods">
+                    <div class="payment-method-card" data-method="card">
+                        <input type="radio" name="payment-method" value="card" id="card-payment">
+                        <label for="card-payment">
+                            <div class="payment-info">
+                                <h4 data-i18n="creditCard">Credit / Debit Card</h4>
+                                <p data-i18n="cardDesc">Insert or tap your card</p>
+                            </div>
+                            <div class="payment-icon">💳</div>
+                        </label>
+                    </div>
+
+                    <div class="payment-method-card" data-method="mobile">
+                        <input type="radio" name="payment-method" value="mobile" id="mobile-payment">
+                        <label for="mobile-payment">
+                            <div class="payment-info">
+                                <h4 data-i18n="mobilePay">Mobile Pay</h4>
+                                <p data-i18n="mobileDesc">Use your mobile wallet</p>
+                            </div>
+                            <div class="payment-icon">📱</div>
+                        </label>
+                    </div>
+
+                    <div class="payment-method-card" data-method="cash">
+                        <input type="radio" name="payment-method" value="cash" id="cash-payment">
+                        <label for="cash-payment">
+                            <div class="payment-info">
+                                <h4 data-i18n="cashPayment">Cash Payment</h4>
+                                <p data-i18n="cashDesc">Pay with cash at the machine</p>
+                            </div>
+                            <div class="payment-icon">💵</div>
+                        </label>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Bottom action area with total and buttons -->
+            <div class="bottom-action-area">
+                <div class="total-amount-bar">
+                    <span data-i18n="totalAmount">Total:</span>
+                    <span id="total-amount">€3.00</span>
+                </div>
+                <div class="navigation-buttons">
+                    <button id="back-to-review" class="nav-btn back-btn" data-i18n="back">Back</button>
+                    <button id="pay-now" class="nav-btn pay-btn" disabled data-i18n="payNow">Pay Now</button>
+                </div>
+            </div>
+        </main>
+
+        <!-- Footer section -->
+        <footer class="footer">
+            <div class="footer-content">
+                <p id="footer-copyright" data-i18n="footer-copyright">© 2026 BVG. All rights reserved.</p>
+                <p id="footer-contact" data-i18n="footer-contact">Customer Service: 030 19449 | www.bvg.de</p>
+                <div class="footer-links">
+                    <button id="footer-agb" data-i18n="footer-agb">Terms</button>
+                    <button id="footer-privacy" data-i18n="footer-privacy">Privacy</button>
+                    <button id="footer-help" data-i18n="footer-help">Help</button>
+                </div>
+            </div>
+        </footer>
+
+    </div>
+
+    <!-- Payment Confirmation Modal -->
+    <div id="payment-confirmation-modal" class="modal-popup">
+        <div class="modal-overlay"></div>
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modal-title">Confirm Payment</h2>
+            </div>
+            <div class="modal-body">
+                <div class="confirmation-details">
+                    <div class="detail-row">
+                        <span id="payment-method-label">Payment Method:</span>
+                        <span id="payment-method-value">Credit Card</span>
+                    </div>
+                    <div class="detail-row">
+                        <span id="ticket-type-label">Ticket Type:</span>
+                        <span id="ticket-type-value">Single Ride</span>
+                    </div>
+                    <div class="detail-row">
+                        <span id="zone-label">Zone:</span>
+                        <span id="zone-value">Zone A</span>
+                    </div>
+                    <div class="detail-row">
+                        <span id="quantity-label">Quantity:</span>
+                        <span id="quantity-value">1</span>
+                    </div>
+                    <div class="detail-row total-row">
+                        <span id="total-label">Total Amount:</span>
+                        <span id="total-value">€3.00</span>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button id="cancel-payment" class="modal-btn cancel-btn">Cancel</button>
+                <button id="confirm-payment" class="modal-btn confirm-btn">Confirm Payment</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Link to JavaScript file -->
+    <script src="payment-method.js"></script>
+</body>
+</html>

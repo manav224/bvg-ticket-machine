@@ -1,0 +1,1702 @@
+/*
+  Basic reset
+  This removes browser default spacing
+*/
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+html {
+    overflow: hidden;
+}
+
+/* Hidden class for sections */
+.hidden {
+    display: none;
+}
+
+/*
+  Center the kiosk on the screen
+*/
+body {
+    background-color: #1e1e1e;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    overflow-y: auto;
+}
+
+/*
+  Main kiosk container (fixed 4:3 ratio - max-width 1100px)
+*/
+.ticket-machine {
+    max-width: 1100px;
+    width: 100%;
+    height: 825px;
+    background-color: #f5f5f5;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+}
+
+/*
+  Header section
+*/
+.header {
+    background-color: #f3c300;
+    padding: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    position: relative;
+}
+
+/* BVG logo */
+.logo img {
+    height: 38px;
+    width: auto;
+}
+
+/* Header text */
+.header-text {
+    flex: 1;
+    text-align: center;
+    color: #000;
+}
+
+.header-text h1 {
+    font-size: 24px;
+    margin-bottom: 3px;
+    font-weight: bold;
+}
+
+.header-text p {
+    font-size: 14px;
+    margin: 0;
+}
+
+/* Language buttons container */
+.languages {
+    display: flex;
+    gap: 8px;
+}
+
+/* Language buttons */
+.languages button {
+    background: none;
+    border: 2px solid #000;
+    color: #000;
+    font-weight: bold;
+    padding: 6px 10px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 12px;
+    transition: all 0.3s ease;
+}
+
+.languages button:hover {
+    background-color: #000;
+    color: #f3c300;
+}
+
+/* Active language */
+.languages .active {
+    background-color: #000;
+    color: #f3c300;
+    border-color: #000;
+}
+
+/* Fare info banner section */
+.fare-info-banner {
+    background-color: #f0f0f0;
+    border-radius: 8px;
+    padding: 20px 24px;
+    margin: 8px;
+    text-align: center;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.fare-info-banner h3 {
+    margin: 0 0 8px 0;
+    font-size: 16px;
+    font-weight: bold;
+    color: #333;
+}
+
+.fare-info-banner p {
+    margin: 0;
+    font-size: 14px;
+    color: #666;
+}
+
+/* Info banner section */
+.info-banner {
+    background-color: #fffbe6;
+    border: 2px solid #f3c300;
+    border-radius: 8px;
+    padding: 8px 15px;
+    margin: 8px;
+    text-align: center;
+}
+
+.info-content {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+.info-icon {
+    font-size: 20px;
+}
+
+.info-content p {
+    margin: 0;
+    font-size: 14px;
+    font-weight: bold;
+    color: #333;
+}
+
+/* Transport options section */
+.transport-options {
+    background-color: #2e2e2e;
+    padding: 8px 15px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+}
+
+/* Process explanation section */
+.process-section {
+    background-color: #f9f9f9;
+    padding: 12px 15px;
+    border-top: 1px solid #ddd;
+    border-bottom: 1px solid #ddd;
+}
+
+.process-steps {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.step {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    min-width: 80px;
+}
+
+.step-number {
+    background-color: #f3c300;
+    color: #000;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.step-text {
+    font-size: 12px;
+    color: #333;
+    text-align: center;
+    font-weight: 500;
+}
+
+.transport-options p {
+    color: white;
+    font-size: 11px;
+    font-weight: bold;
+    margin: 0;
+    text-align: center;
+}
+
+.transport-buttons {
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.transport-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    padding: 6px 12px;
+    border-radius: 20px;
+    background-color: #d3d3d3;
+}
+
+.transport-item:hover {
+    background-color: #c0c0c0;
+}
+
+.transport-item.active {
+    background-color: #f3c300;
+}
+
+.transport-item .icon {
+    font-size: 16px;
+}
+
+.transport-item .text {
+    font-size: 13px;
+    font-weight: bold;
+    color: #333;
+    text-align: center;
+}
+
+/* Summary section */
+.summary-section {
+    background-color: #fffbe6;
+    border: 2px solid #f3c300;
+    border-radius: 8px;
+    padding: 6px 10px;
+    margin: 8px;
+    text-align: center;
+}
+
+.summary-section h3 {
+    margin: 0 0 3px 0;
+    font-size: 14px;
+    color: #000;
+}
+
+.summary-section p {
+    margin: 0;
+    font-size: 12px;
+    font-weight: bold;
+    color: #333;
+}
+/* Main tariff section */
+.tariff-section {
+    padding: 10px;
+    margin-top: 0px;
+    overflow: hidden;
+}
+
+/* Fare zone grid container */
+.fare-zone-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0px;
+    width: 100%;
+    margin: 0 auto;
+}
+
+/* Individual tariff card */
+.tariff-card {
+    background: linear-gradient(135deg, #ffffff 0%, #f9f9f9 100%);
+    border-radius: 12px;
+    padding: 15px;
+    border: 2px solid transparent;
+    cursor: pointer;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    height: 375px;
+    position: relative;
+    justify-content: space-between;
+    width: 100%;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Price badge - top right */
+.price-badge {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    background-color: #f3c300;
+    color: #000;
+    padding: 4px 8px;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: bold;
+    z-index: 1;
+}
+
+/* Card headings */
+.tariff-card h2 {
+    font-size: 16px;
+    margin-bottom: 2px;
+    margin-top: 4px;
+}
+
+.tariff-card p {
+    font-size: 11px;
+    margin-bottom: 4px;
+    color: #666;
+}
+
+/* Map button */
+.tariff-card button {
+    background: none;
+    border: 1px solid #ccc;
+    padding: 4px 8px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    font-size: 10px;
+    border-radius: 4px;
+    width: 100%;
+    margin-top: 4px;
+}
+
+.tariff-card button:hover {
+    background-color: #f0f0f0;
+}
+
+/* Selected card state */
+.tariff-card.selected {
+    border-color: #f3c300;
+    background-color: #fffbe6;
+    box-shadow: 0 4px 12px rgba(243, 195, 0, 0.4);
+    border-width: 3px;
+}
+
+/* Tariff images */
+.tariff-image {
+    min-width: 140px;
+    max-width: 340px;
+    max-height: 200px;
+    display: block;
+    margin: 8px auto;
+    object-fit: contain;
+    border-radius: 6px;
+    transition: transform 0.3s ease;
+}
+
+/* Tariff image caption */
+.tariff-caption {
+    font-size: 10px;
+    color: #666;
+    text-align: center;
+    margin: 4px 0 8px 0;
+    font-style: italic;
+}
+
+/* Enhanced hover effects for tariff cards */
+.tariff-card:hover .tariff-image {
+    transform: scale(1.05);
+}
+
+/* Add subtle shadow and transform on hover */
+.tariff-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(243, 195, 0, 0.3);
+}
+
+/* Continue section */
+.continue-section {
+    padding: 5px 10px 10px 10px;
+    display: flex;
+    justify-content: center;
+    border-top: 1px solid #ddd;
+}
+
+.continue-section button {
+    background-color: #f3c300;
+    border: none;
+    padding: 12px 25px;
+    font-size: 14px;
+    font-weight: bold;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.continue-section button:hover:not(:disabled) {
+    background-color: #e0b800;
+    transform: scale(1.05);
+}
+
+.continue-section button:disabled {
+    background-color: #ccc;
+    cursor: not-allowed;
+}
+
+/* Pulsing animation for enabled continue button */
+.continue-section button:not(:disabled) {
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0% {
+        box-shadow: 0 0 0 0 rgba(243, 195, 0, 0.7);
+    }
+    70% {
+        box-shadow: 0 0 0 10px rgba(243, 195, 0, 0);
+    }
+    100% {
+        box-shadow: 0 0 0 0 rgba(243, 195, 0, 0);
+    }
+}
+
+/* Ticket option cards */
+.ticket-options {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 10px;
+}
+
+.ticket-option-card {
+    background-color: white;
+    border: 2px solid #ddd;
+    border-radius: 8px;
+    padding: 8px;
+    cursor: pointer;
+    transition: border-color 0.3s ease;
+}
+
+.ticket-option-card:hover {
+    border-color: #f3c300;
+}
+
+.ticket-option-card.selected {
+    border-color: #f3c300;
+    background-color: #fffbe6;
+}
+
+.ticket-option-card input[type="radio"] {
+    display: none;
+}
+
+.ticket-option-card label {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+    margin: 0;
+}
+
+.ticket-info h4 {
+    margin: 0 0 3px 0;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.ticket-info p {
+    margin: 0;
+    font-size: 12px;
+    color: #666;
+}
+
+.ticket-price {
+    font-size: 16px;
+    font-weight: bold;
+    color: #f3c300;
+}
+
+/* Ticket description */
+.ticket-description {
+    margin: 5px 0;
+    padding: 6px;
+    background-color: #f9f9f9;
+    border-radius: 6px;
+    font-style: italic;
+    color: #555;
+}
+
+/* Add-on section */
+.addon-section {
+    margin: 5px 0;
+    padding: 8px;
+    background-color: #f5f5f5;
+    border-radius: 8px;
+}
+
+.addon-section h3 {
+    margin: 0 0 6px 0;
+    font-size: 12px;
+}
+
+.addon-item {
+    display: flex;
+    align-items: center;
+}
+
+.addon-item input[type="checkbox"] {
+    margin-right: 10px;
+}
+
+.addon-item label {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    cursor: pointer;
+}
+
+.addon-name {
+    font-weight: bold;
+}
+
+.addon-price {
+    color: #f3c300;
+    font-weight: bold;
+}
+
+/* Total price */
+.total-price {
+    margin-top: 5px;
+    padding: 6px;
+    background-color: #f3c300;
+    color: black;
+    font-size: 14px;
+    font-weight: bold;
+    text-align: center;
+    border-radius: 8px;
+}
+
+/* Navigation buttons */
+.navigation-buttons {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 5px;
+    margin-bottom: 80px;
+    padding: 8px 0;
+    border-top: 1px solid #ddd;
+}
+
+.nav-btn {
+    padding: 10px 20px;
+    font-size: 14px;
+    font-weight: bold;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.back-btn {
+    background: none;
+    border: 2px solid #666;
+    color: #666;
+}
+
+.back-btn:hover {
+    background-color: #666;
+    color: white;
+}
+
+.continue-btn {
+    background-color: #f3c300;
+    border: 2px solid #f3c300;
+    color: black;
+}
+
+.continue-btn:hover:not(:disabled) {
+    background-color: #e0b800;
+    border-color: #e0b800;
+}
+
+.continue-btn:disabled {
+    background-color: #ccc;
+    border-color: #ccc;
+    color: #666;
+    cursor: not-allowed;
+}
+/* Bottom action bar */
+.action-bar {
+    padding: 15px;
+    display: flex;
+    justify-content: center;
+    border-top: 1px solid #ddd;
+}
+
+/* Main action button */
+.action-bar button {
+    background-color: #f3c300;
+    border: none;
+    padding: 12px 25px;
+    font-size: 14px;
+    font-weight: bold;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+/* Back button in action bar - grey secondary style */
+.action-bar .back-btn {
+    background: none;
+    border: 2px solid #666;
+    color: #666;
+    background-color: transparent;
+}
+
+.action-bar .back-btn:hover {
+    background-color: #666;
+    color: white;
+}
+
+/* Disabled state */
+.action-bar button:disabled {
+    background-color: #ccc;
+    cursor: not-allowed;
+}
+/* Hover effect for cards */
+.tariff-card:hover {
+    border-color: #d4a000;
+}
+
+/* Hover effect for main button */
+.action-bar button:hover:not(:disabled) {
+    background-color: #e0b800;
+}
+
+/* Transport type selection section */
+#transportSection {
+    padding: 20px;
+}
+
+#transportSection h2 {
+    font-size: 24px;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+/* Transport section */
+.transport-section {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+/* Individual transport card */
+.transport-card {
+    background-color: white;
+    flex: 1;
+    min-width: 150px;
+    border-radius: 12px;
+    padding: 20px;
+    border: 2px solid transparent;
+    cursor: pointer;
+    text-align: center;
+}
+
+/* Transport card headings */
+.transport-card h3 {
+    font-size: 18px;
+    margin-bottom: 6px;
+}
+
+.transport-card p {
+    font-size: 14px;
+    margin-bottom: 0;
+}
+
+/* Selected transport card state */
+.transport-card.selected {
+    border-color: #f3c300;
+    background-color: #fffbe6;
+}
+
+/* Hover effect for transport cards */
+.transport-card:hover {
+    border-color: #f3c300;
+}
+
+/* Ticket type selection section */
+#ticketTypeSection {
+    padding: 20px;
+}
+
+#ticketTypeSection h2 {
+    font-size: 24px;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+/* Ticket type section */
+.ticket-type-section {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+/* Individual ticket type card */
+.ticket-type-card {
+    background-color: white;
+    flex: 1;
+    min-width: 150px;
+    border-radius: 12px;
+    padding: 20px;
+    border: 2px solid transparent;
+    cursor: pointer;
+    text-align: center;
+}
+
+/* Ticket type card headings */
+.ticket-type-card h3 {
+    font-size: 18px;
+    margin-bottom: 6px;
+}
+
+.ticket-type-card p {
+    font-size: 14px;
+    margin-bottom: 0;
+}
+
+/* Selected ticket type card state */
+.ticket-type-card.selected {
+    border-color: #f3c300;
+    background-color: #fffbe6;
+}
+
+/* Hover effect for ticket type cards */
+.ticket-type-card:hover {
+    border-color: #f3c300;
+}
+
+/* Modal styles */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background-color: rgb(0,0,0);
+    background-color: rgba(0,0,0,0.4);
+}
+
+.modal-content {
+    background-color: #fefefe;
+    margin: 15% auto;
+    padding: 20px;
+    border: 1px solid #888;
+    width: 80%;
+    max-width: 600px;
+    border-radius: 8px;
+}
+
+.close {
+    color: #aaa;
+    float: right;
+    font-size: 28px;
+    font-weight: bold;
+}
+
+.close:hover,
+.close:focus {
+    color: black;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+/* Image container and zoom functionality */
+.image-container {
+    position: relative;
+    display: inline-block;
+    max-width: 100%;
+    overflow: hidden;
+}
+
+.tariff-map-image {
+    width: 100%;
+    max-width: 600px;
+    border-radius: 8px;
+    transition: transform 0.3s ease;
+    cursor: pointer;
+}
+
+.tariff-map-image.zoomed {
+    transform: scale(1.5);
+    transform-origin: center;
+}
+
+/* Zone labels */
+.zone-label {
+    position: absolute;
+    background-color: rgba(0, 0, 0, 0.7);
+    color: white;
+    padding: 5px 10px;
+    border-radius: 4px;
+    font-size: 14px;
+    font-weight: bold;
+    pointer-events: none;
+}
+
+.zone-a {
+    top: 20%;
+    left: 40%;
+}
+
+.zone-b {
+    top: 40%;
+    left: 20%;
+}
+
+.zone-c {
+    top: 60%;
+    right: 20%;
+}
+
+/* Footer section */
+.footer {
+    background-color: #333;
+    color: white;
+    padding: 10px 15px;
+    border-top: 1px solid #555;
+}
+
+.footer-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.footer-content p {
+    margin: 0;
+    font-size: 10px;
+}
+
+.footer-links {
+    display: flex;
+    gap: 8px;
+}
+
+.footer-links button {
+    background: none;
+    border: 1px solid #ccc;
+    color: white;
+    padding: 3px 6px;
+    font-size: 10px;
+    cursor: pointer;
+    border-radius: 4px;
+}
+
+.footer-links button:hover {
+    background-color: #555;
+}
+
+/* Order summary card */
+.order-summary-card {
+    background-color: white;
+    border: 2px solid #f3c300;
+    border-radius: 12px;
+    padding: 25px;
+    margin: 10px;
+    text-align: center;
+    min-height: 200px;
+}
+
+.order-summary-card h2 {
+    font-size: 20px;
+    margin-bottom: 15px;
+    color: #000;
+}
+
+.summary-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 5px 0;
+    border-bottom: 1px solid #eee;
+}
+
+.summary-item:last-child {
+    border-bottom: none;
+}
+
+.summary-item span:first-child {
+    font-weight: bold;
+    color: #333;
+}
+
+.summary-item span:last-child {
+    color: #f3c300;
+    font-weight: bold;
+}
+
+/* Quantity section */
+.quantity-section {
+    padding: 15px;
+    text-align: center;
+}
+
+.quantity-section h3 {
+    font-size: 16px;
+    margin-bottom: 10px;
+}
+
+.quantity-controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+}
+
+.qty-btn {
+    background-color: #f3c300;
+    border: none;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    font-size: 20px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.qty-btn:hover:not(:disabled) {
+    background-color: #e0b800;
+}
+
+.qty-btn:disabled {
+    background-color: #ccc;
+    cursor: not-allowed;
+}
+
+#quantity-display {
+    font-size: 24px;
+    font-weight: bold;
+    min-width: 50px;
+    text-align: center;
+}
+
+/* Final total price */
+.final-total-price {
+    background-color: #f3c300;
+    color: black;
+    padding: 15px;
+    margin: 10px;
+    border-radius: 8px;
+    text-align: center;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.final-total-price span:first-child {
+    margin-right: 10px;
+}
+
+#total-amount {
+    font-size: 24px;
+}
+
+/* Modal Popup Styles */
+.modal-popup {
+    display: none; /* Hidden by default */
+    position: fixed; /* Stay in place */
+    z-index: 1000; /* Sit on top */
+    left: 0;
+    top: 0;
+    width: 100%; /* Full width */
+    height: 100%; /* Full height */
+    background-color: rgba(0, 0, 0, 0.7); /* Dark background with opacity */
+}
+
+.modal-popup .modal-content {
+    background-color: #fefefe; /* White background */
+    margin: 15% auto; /* 15% from the top and centered */
+    padding: 20px;
+    border: 1px solid #888;
+    width: 80%; /* Could be more or less, depending on screen size */
+    max-width: 500px; /* Max width for larger screens */
+    border-radius: 8px; /* Rounded corners */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2); /* Subtle shadow for depth */
+    position: relative; /* For positioning close button */
+}
+
+.modal-popup .close-btn {
+    color: #aaa;
+    float: right;
+    font-size: 28px;
+    font-weight: bold;
+    cursor: pointer;
+    position: absolute;
+    top: 10px;
+    right: 15px;
+}
+
+.modal-popup .close-btn:hover,
+.modal-popup .close-btn:focus {
+    color: #000;
+    text-decoration: none;
+}
+
+/* Simple Modal Styles */
+.map-modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.modal-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+}
+
+.map-modal .modal-content {
+    position: relative;
+    background-color: white;
+    margin: 10% auto;
+    padding: 20px;
+    border-radius: 8px;
+    width: 80%;
+    max-width: 600px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+.close-btn {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    color: #aaa;
+    font-size: 28px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.close-btn:hover,
+.close-btn:focus {
+    color: black;
+}
+
+.modal-map-image {
+    max-width: 90%;
+    max-height: 80%;
+    width: auto;
+    height: auto;
+    border-radius: 4px;
+}
+
+/* ===== PAYMENT METHOD PAGE STYLES ===== */
+
+/* Main content layout for payment method page - fixed height, no scrolling */
+main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    padding: 15px;
+    gap: 15px;
+    overflow: hidden; /* Prevent any scrolling */
+    height: calc(100vh - 200px); /* Adjust based on header/footer height */
+}
+
+/* Progress section */
+.progress-section {
+    text-align: center;
+    padding: 8px 0;
+    background-color: #f9f9f9;
+    border-radius: 8px;
+    flex-shrink: 0;
+}
+
+.progress-section p {
+    font-size: 16px;
+    font-weight: bold;
+    color: #333;
+    margin: 0;
+}
+
+/* Ordered ticket section heading */
+main h2[data-i18n="yourOrder"] {
+    text-align: center;
+    font-size: 20px;
+    font-weight: bold;
+    color: #000;
+    margin: 15px 0 10px 0;
+    flex-shrink: 0;
+}
+
+/* Ordered ticket summary strip */
+.ordered-ticket-strip {
+    background-color: #fffbe6;
+    border: 2px solid #f3c300;
+    border-radius: 8px;
+    padding: 12px 15px;
+    margin: 10px 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-shrink: 0;
+}
+
+.ticket-info {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    font-weight: bold;
+    color: #333;
+}
+
+.separator {
+    color: #666;
+    font-weight: normal;
+}
+
+.ticket-type, .ticket-zone, .ticket-quantity {
+    color: #000;
+}
+
+.ticket-total {
+    font-size: 18px;
+    font-weight: bold;
+    color: #f3c300;
+}
+
+/* Payment methods section */
+.payment-methods-section {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-height: 0; /* Allow flex shrinking */
+}
+
+.payment-methods-section h2 {
+    text-align: center;
+    font-size: 20px;
+    margin-bottom: 15px;
+    color: #000;
+    font-weight: bold;
+    flex-shrink: 0;
+}
+
+/* Payment methods container */
+.payment-methods {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    flex: 1;
+    min-height: 0;
+}
+
+/* Individual payment method card - compact */
+.payment-method-card {
+    background-color: white;
+    border: 2px solid #ddd;
+    border-radius: 10px;
+    padding: 15px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    flex-shrink: 0;
+}
+
+.payment-method-card:hover {
+    border-color: #f3c300;
+    transform: translateY(-1px);
+    box-shadow: 0 3px 6px rgba(0,0,0,0.15);
+}
+
+.payment-method-card.selected {
+    border-color: #f3c300;
+    background-color: #fffbe6;
+    box-shadow: 0 3px 6px rgba(0,0,0,0.2);
+}
+
+.payment-method-card input[type="radio"] {
+    display: none;
+}
+
+.payment-method-card label {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    cursor: pointer;
+    margin: 0;
+}
+
+.payment-info {
+    flex: 1;
+}
+
+.payment-info h4 {
+    margin: 0 0 3px 0;
+    font-size: 16px;
+    font-weight: bold;
+    color: #000;
+}
+
+.payment-info p {
+    margin: 0;
+    font-size: 13px;
+    color: #666;
+}
+
+.payment-icon {
+    font-size: 28px;
+    margin-left: 15px;
+}
+
+/* Bottom action area */
+.bottom-action-area {
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-top: auto;
+}
+
+/* Total amount bar - compact */
+.total-amount-bar {
+    background-color: #f3c300;
+    color: black;
+    padding: 12px 20px;
+    border-radius: 8px;
+    text-align: center;
+    font-size: 18px;
+    font-weight: bold;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+}
+
+.total-amount-bar span:first-child {
+    font-weight: bold;
+}
+
+#total-amount {
+    font-size: 20px;
+}
+
+/* Navigation buttons */
+.navigation-buttons {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+.nav-btn {
+    padding: 12px 25px;
+    font-size: 16px;
+    font-weight: bold;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border: 2px solid;
+    flex: 1;
+}
+
+.back-btn {
+    background: none;
+    border-color: #666;
+    color: #666;
+}
+
+.back-btn:hover {
+    background-color: #666;
+    color: white;
+}
+
+.pay-btn {
+    background-color: #f3c300;
+    border-color: #f3c300;
+    color: black;
+}
+
+.pay-btn:hover:not(:disabled) {
+    background-color: #e0b800;
+    border-color: #e0b800;
+}
+
+.pay-btn:disabled {
+    background-color: #ccc;
+    border-color: #ccc;
+    color: #666;
+    cursor: not-allowed;
+}
+
+/* Footer section */
+.footer {
+    background-color: #333;
+    color: white;
+    padding: 15px 20px;
+    border-top: 1px solid #555;
+}
+
+.footer-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.footer-content p {
+    margin: 0;
+    font-size: 12px;
+}
+
+.footer-links {
+    display: flex;
+    gap: 10px;
+}
+
+.footer-links button {
+    background: none;
+    border: 1px solid #ccc;
+    color: white;
+    padding: 5px 10px;
+    font-size: 12px;
+    cursor: pointer;
+    border-radius: 4px;
+    transition: background-color 0.3s ease;
+}
+
+.footer-links button:hover {
+    background-color: #555;
+}
+
+/* ===== PAYMENT SUCCESS PAGE STYLES ===== */
+
+/* Success Banner */
+.success-banner {
+    padding: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.success-card {
+    background-color: #fffbe6;
+    border: 2px solid #f3c300;
+    border-radius: 12px;
+    padding: 25px;
+    text-align: center;
+    max-width: 500px;
+    width: 100%;
+    box-shadow: 0 4px 12px rgba(243, 195, 0, 0.2);
+}
+
+.success-icon {
+    font-size: 48px;
+    color: #f3c300;
+    margin-bottom: 15px;
+}
+
+.success-card h2 {
+    font-size: 24px;
+    margin-bottom: 8px;
+    color: #000;
+    font-weight: bold;
+}
+
+.success-card p {
+    font-size: 16px;
+    color: #666;
+    margin-bottom: 15px;
+}
+
+.order-number {
+    font-size: 18px;
+    font-weight: bold;
+    color: #f3c300;
+}
+
+/* Your Order Section */
+.your-order-section {
+    padding: 20px;
+    text-align: center;
+}
+
+.your-order-section h2 {
+    font-size: 22px;
+    margin-bottom: 15px;
+    color: #000;
+    font-weight: bold;
+}
+
+.order-card {
+    background-color: white;
+    border: 2px solid #ddd;
+    border-radius: 12px;
+    padding: 25px;
+    margin: 0 auto;
+    max-width: 450px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.order-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 0;
+    border-bottom: 1px solid #eee;
+}
+
+.order-item:last-child {
+    border-bottom: none;
+}
+
+.order-item span:first-child {
+    font-weight: bold;
+    color: #333;
+    font-size: 16px;
+}
+
+.order-item span:last-child {
+    color: #666;
+    font-size: 16px;
+}
+
+.order-item.total {
+    border-top: 2px solid #f3c300;
+    margin-top: 15px;
+    padding-top: 20px;
+}
+
+.order-item.total span:last-child {
+    color: #f3c300;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+/* Print Status */
+.print-status-section {
+    padding: 15px 20px;
+    text-align: center;
+}
+
+.print-status-box {
+    background-color: #f9f9f9;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 15px;
+    max-width: 500px;
+    margin: 0 auto;
+    font-style: italic;
+    color: #555;
+}
+
+.print-status-box p {
+    margin: 0;
+    font-size: 16px;
+}
+
+/* Primary Action Section */
+.primary-action-section {
+    padding: 25px 20px;
+    text-align: center;
+}
+
+.primary-action-section button {
+    background-color: #f3c300;
+    border: none;
+    padding: 18px 40px;
+    font-size: 20px;
+    font-weight: bold;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    min-width: 200px;
+}
+
+.primary-action-section button:hover:not(:disabled) {
+    background-color: #e0b800;
+}
+
+.primary-action-section button:disabled {
+    background-color: #ccc;
+    cursor: not-allowed;
+}
+
+/* ===== PAYMENT SUCCESS PAGE STYLES ===== */
+
+/* Main content area for payment success page - fixed height, no scrolling */
+.payment-success-main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    padding: 15px;
+    gap: 10px;
+    overflow: hidden; /* Prevent any scrolling */
+    height: calc(100vh - 200px); /* Adjust based on header/footer height */
+    justify-content: center; /* Center content vertically */
+    align-items: center; /* Center content horizontally */
+}
+
+/* Success Banner */
+.success-banner {
+    flex-shrink: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 5px;
+}
+
+.success-card {
+    background-color: #fffbe6;
+    border: 2px solid #f3c300;
+    border-radius: 12px;
+    padding: 20px;
+    text-align: center;
+    max-width: 450px;
+    width: 100%;
+    box-shadow: 0 4px 12px rgba(243, 195, 0, 0.2);
+}
+
+.success-icon {
+    font-size: 48px;
+    color: #f3c300;
+    margin-bottom: 10px;
+}
+
+.success-card h2 {
+    font-size: 24px;
+    margin-bottom: 8px;
+    color: #000;
+    font-weight: bold;
+}
+
+.success-card p {
+    font-size: 16px;
+    color: #666;
+    margin-bottom: 15px;
+}
+
+.order-number {
+    font-size: 18px;
+    font-weight: bold;
+    color: #f3c300;
+}
+
+/* Your Order Section */
+.your-order-section {
+    flex-shrink: 0;
+    text-align: center;
+    margin-bottom: 5px;
+}
+
+.your-order-section h2 {
+    font-size: 22px;
+    margin-bottom: 10px;
+    color: #000;
+    font-weight: bold;
+}
+
+.order-card {
+    background-color: white;
+    border: 2px solid #ddd;
+    border-radius: 12px;
+    padding: 20px;
+    margin: 0 auto;
+    max-width: 400px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.order-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 0;
+    border-bottom: 1px solid #eee;
+}
+
+.order-item:last-child {
+    border-bottom: none;
+}
+
+.order-item span:first-child {
+    font-weight: bold;
+    color: #333;
+    font-size: 16px;
+}
+
+.order-item span:last-child {
+    color: #666;
+    font-size: 16px;
+}
+
+.order-item.total {
+    border-top: 2px solid #f3c300;
+    margin-top: 10px;
+    padding-top: 15px;
+}
+
+.order-item.total span:last-child {
+    color: #f3c300;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+/* Print Status */
+.print-status-section {
+    flex-shrink: 0;
+    padding: 10px 20px;
+    text-align: center;
+    margin-bottom: 5px;
+}
+
+.print-status-box {
+    background-color: #f9f9f9;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 12px;
+    max-width: 450px;
+    margin: 0 auto;
+    font-style: italic;
+    color: #555;
+}
+
+.print-status-box p {
+    margin: 0;
+    font-size: 16px;
+}
+
+/* Primary Action Section */
+.primary-action-section {
+    flex-shrink: 0;
+    padding: 15px 20px;
+    text-align: center;
+}
+
+.primary-action-section button {
+    background-color: #f3c300;
+    border: none;
+    padding: 15px 30px;
+    font-size: 18px;
+    font-weight: bold;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    min-width: 180px;
+}
+
+.primary-action-section button:hover:not(:disabled) {
+    background-color: #e0b800;
+}
+
+.primary-action-section button:disabled {
+    background-color: #ccc;
+    cursor: not-allowed;
+}
